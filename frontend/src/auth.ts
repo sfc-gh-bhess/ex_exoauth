@@ -13,9 +13,8 @@ export function buildAuthorizeUrl(params: { state: string }) {
 	return url.toString()
 }
 
-export function randomState(length = 24) {
-	const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
-	let out = ''
-	for (let i = 0; i < length; i++) out += alphabet[Math.floor(Math.random() * alphabet.length)]
-	return out
-} 
+export function randomState(length = 24) { 
+	const randomBytes = new Uint8Array(length);
+	crypto.getRandomValues(randomBytes);
+	return Array.from(randomBytes).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
