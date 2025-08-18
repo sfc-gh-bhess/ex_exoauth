@@ -31,6 +31,7 @@ export async function getSession(): Promise<SessionStatus> {
 	return http<SessionStatus>('/auth/session', { method: 'GET' })
 }
 
+// TODO: This is where you will build your protected API calls.
 export async function callProtectedApi(sessionToken?: string): Promise<unknown> {
 	return http<unknown>('/api', { method: 'GET' }, sessionToken)
 }

@@ -59,6 +59,7 @@ export default function App() {
 	}
 
 	return (
+		// TODO: This is where you will build your logged-in experience.
 		<div style={{ padding: 24 }}>
 			<h2>Dashboard</h2>
 			<p>Session active. Expires at: {session.expires_at}</p>

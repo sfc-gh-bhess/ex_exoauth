@@ -85,7 +85,15 @@ Open `http://localhost:8080`.
 - Backend exchanges for tokens, stores them in-memory for the session, sets a session cookie, and returns a `session_token`.
 - Clicking "Call API" calls backend `/api`. It posts an example SQL statement to Snowflake using the access token.
 
-### Customize `/api`
+### Customize
+Look for the `TODO` comments in `frontend/src/App.tsx`, `frontend/src/api.ts`, `backend/main.py`, and other locations
+for places to customize the app.
+
+#### Frontend
+- Modify the `App()` function in `frontend/src/App.tsx` to customize the logged-in experience (and, optionally, the logged-out experience).
+- Modify the `callProtectedApi()` function in `frontend/src/api.tx` to customize the API call(s) to the backend.
+
+#### Backend
 - Modify `backend/main.py` in `/api` to call different Snowflake REST APIs or run other statements.
 - Use `session['access_token']` for the `Authorization: Bearer ...` header when calling Snowflake.
 
