@@ -1,4 +1,4 @@
-## ex_exoauth
+## ex_exoauth 
 
 Simple React + FastAPI app demonstrating OAuth authorization-code flow with an external IdP (e.g., Okta) and a protected API that makes REST calls to Snowflake.
 
